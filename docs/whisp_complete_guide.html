@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whisp Technical Documentation - Complete Guide</title>
+    <style>
+        @page {
+            margin: 2cm;
+            size: A4;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        h1 {
+            color: #2196F3;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 10px;
+            page-break-before: always;
+        }
+        
+        h1:first-of-type {
+            page-break-before: avoid;
+        }
+        
+        h2 {
+            color: #1976D2;
+            margin-top: 30px;
+            border-left: 4px solid #2196F3;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #0D47A1;
+            margin-top: 20px;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .toc {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            color: #1976D2;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight {
+            background: #fff9c4;
+            padding: 15px;
+            border-left: 4px solid #fbc02d;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 20px 0;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #2196f3;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background: #fff3e0;
+            padding: 15px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 0;
+            page-break-after: always;
+        }
+        
+        .cover h1 {
+            font-size: 48px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .cover .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .cover .meta {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover">
+        <h1>Whisp</h1>
+        <div class="subtitle">Complete Technical Documentation</div>
+        <div class="subtitle" style="font-size: 18px; margin-top: 20px;">Privacy-First Proximity Chat Application</div>
+        <div class="meta">
+            <p>Version 1.0</p>
+            <p>Generated: November 21, 2025</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#overview">1. Project Overview</a></li>
+            <li><a href="#architecture">2. Architecture Overview</a></li>
+            <li><a href="#ble">3. Bluetooth Low Energy (BLE) Fundamentals</a></li>
+            <li><a href="#bloc">4. Flutter BLoC Pattern</a></li>
+            <li><a href="#hive">5. Data Persistence with Hive</a></li>
+            <li><a href="#services">6. Service Locator Pattern</a></li>
+            <li><a href="#navigation">7. Navigation with GoRouter</a></li>
+            <li><a href="#implementation">8. BLE Implementation Details</a></li>
+            <li><a href="#gatt-vs-advertising">9. GATT vs Advertising</a></li>
+            <li><a href="#platform-channels">10. Platform Channels</a></li>
+            <li><a href="#ping-flow">11. Complete Ping Flow Walkthrough</a></li>
+            <li><a href="#current-status">12. Current Implementation Status</a></li>
+            <li><a href="#next-steps">13. Next Steps</a></li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <h1 id="overview">1. Project Overview</h1>
+    
+    <h2>What is Whisp?</h2>
+    <p>Whisp is a privacy-first proximity chat application that enables anonymous communication between nearby users using Bluetooth Low Energy (BLE). The app focuses on:</p>
+    <ul>
+        <li><strong>Privacy</strong>: No phone numbers, no accounts, session-based anonymity</li>
+        <li><strong>Proximity</strong>: Only chat with people physically nearby</li>
+        <li><strong>Hints</strong>: Share cryptic hints to spark interest</li>
+        <li><strong>Mutual Interest</strong>: Both parties must accept to unlock profiles</li>
+    </ul>
+
+    <h2>Core Features</h2>
+    <ul>
+        <li><strong>Discovery</strong>: Find nearby users via BLE advertising</li>
+        <li><strong>Ping System</strong>: Send anonymous pings with hints</li>
+        <li><strong>Chat</strong>: Direct messaging after mutual acceptance</li>
+        <li><strong>Profile</strong>: Customizable name, tagline, and hint</li>
+    </ul>
+
+    <h2>Technology Stack</h2>
+    <ul>
+        <li><strong>Framework</strong>: Flutter 3.9+</li>
+        <li><strong>State Management</strong>: flutter_bloc 9.1.1</li>
+        <li><strong>BLE</strong>: flutter_blue_plus 2.0.2, flutter_ble_peripheral 2.0.0</li>
+        <li><strong>Storage</strong>: Hive 2.2.3 (NoSQL)</li>
+        <li><strong>Navigation</strong>: go_router 17.0.0</li>
+        <li><strong>DI</strong>: get_it 9.0.5</li>
+    </ul>
+
+    <h1 id="architecture">2. Architecture Overview</h1>
+    
+    <h2>Layered Architecture</h2>
+    <p>Whisp follows a clean architecture pattern with clear separation of concerns:</p>
+    
+    <pre><code>┌─────────────────────────────────────┐
+│      UI Layer (Screens)             │
+│  - DiscoveryScreen                  │
+│  - ChatScreen                       │
+│  - ProfileScreen                    │
+└──────────────┬──────────────────────┘
+               │
+┌──────────────▼──────────────────────┐
+│      BLoC Layer (State Mgmt)        │
+│  - ScanBloc                         │
+│  - PingBloc                         │
+│  - ChatBloc                         │
+│  - SessionBloc                      │
+└──────────────┬──────────────────────┘
+               │
+┌──────────────▼──────────────────────┐
+│      Service Layer                  │
+│  - BleService                       │
+│  - TransportService                 │
+│  - SessionService                   │
+│  - ChatStorageService               │
+└──────────────┬──────────────────────┘
+               │
+┌──────────────▼──────────────────────┐
+│      Storage/BLE Layer              │
+│  - Hive (Local DB)                  │
+│  - flutter_blue_plus (BLE)          │
+└─────────────────────────────────────┘</code></pre>
+
+    <h2>Layer Responsibilities</h2>
+    
+    <h3>UI Layer</h3>
+    <ul>
+        <li>Displays data to users</li>
+        <li>Captures user input (taps, text)</li>
+        <li>Sends events to BLoC</li>
+        <li>Reacts to state changes</li>
+        <li><strong>No business logic</strong></li>
+    </ul>
+
+    <h3>BLoC Layer</h3>
+    <ul>
+        <li>Manages application state</li>
+        <li>Processes events from UI</li>
+        <li>Emits new states</li>
+        <li>Coordinates between services</li>
+        <li><strong>No UI dependencies</strong></li>
+    </ul>
+
+    <h3>Service Layer</h3>
+    <ul>
+        <li>Handles business logic</li>
+        <li>Manages external resources</li>
+        <li>Provides data to BLoCs</li>
+        <li>Singleton pattern for shared access</li>
+    </ul>
+
+    <h1 id="ble">3. Bluetooth Low Energy (BLE) Fundamentals</h1>
+    
+    <h2>What is BLE?</h2>
+    <p>Bluetooth Low Energy (BLE) is a wireless technology designed for short-range communication with minimal power consumption. It's perfect for proximity-based applications like Whisp.</p>
+
+    <h2>BLE Roles</h2>
+    
+    <h3>Central (Client)</h3>
+    <ul>
+        <li>Scans for nearby devices</li>
+        <li>Initiates connections</li>
+        <li>Reads/writes data</li>
+        <li><strong>In Whisp</strong>: Your device when discovering others</li>
+    </ul>
+
+    <h3>Peripheral (Server)</h3>
+    <ul>
+        <li>Advertises its presence</li>
+        <li>Accepts connections</li>
+        <li>Provides data via services</li>
+        <li><strong>In Whisp</strong>: Your device when in "Public Mode"</li>
+    </ul>
+
+    <h2>BLE Advertising</h2>
+    
+    <div class="info">
+        <strong>Definition:</strong> Broadcasting data packets that any nearby device can detect without establishing a connection.
+    </div>
+
+    <h3>Characteristics</h3>
+    <ul>
+        <li><strong>Data Size</strong>: 31 bytes maximum</li>
+        <li><strong>Direction</strong>: One-way (broadcast only)</li>
+        <li><strong>Connection</strong>: Not required</li>
+        <li><strong>Speed</strong>: Instant detection</li>
+        <li><strong>Power</strong>: Very low consumption</li>
+    </ul>
+
+    <h3>In Whisp</h3>
+    <pre><code>// Advertising format: userId|name|tagline|hint
+final payload = "${userId}|${name}|${tagline}|${hint}";
+
+await _blePeripheral.start(
+  advertiseData: AdvertiseData(
+    serviceUuid: WhispConstants.serviceUuid,
+    manufacturerData: payload.codeUnits,
+  ),
+);</code></pre>
+
+    <h2>GATT (Generic Attribute Profile)</h2>
+    
+    <div class="info">
+        <strong>Definition:</strong> A hierarchical data structure for bidirectional BLE communication requiring a connection.
+    </div>
+
+    <h3>GATT Structure</h3>
+    <pre><code>Device
+└── Service (UUID: 5f4d4b32-7a8c-4e9f-b123-456789abcdef)
+    ├── Ping Characteristic (UUID: ...abc001)
+    │   ├── Properties: Write
+    │   └── Value: "ping:senderId:hint"
+    └── Chat Characteristic (UUID: ...abc002)
+        ├── Properties: Write, Notify
+        └── Value: Chat messages</code></pre>
+
+    <h3>GATT Components</h3>
+    
+    <h4>Service</h4>
+    <ul>
+        <li>Collection of related characteristics</li>
+        <li>Identified by 128-bit UUID</li>
+        <li>Groups functionality together</li>
+    </ul>
+
+    <h4>Characteristic</h4>
+    <ul>
+        <li>Single data point within a service</li>
+        <li>Has properties: Read, Write, Notify</li>
+        <li>Has permissions: Readable, Writable</li>
+        <li>Contains actual data value</li>
+    </ul>
+
+    <h3>GATT Operations</h3>
+    <pre><code>// Read characteristic value
+final value = await characteristic.read();
+
+// Write to characteristic
+await characteristic.write([0x01, 0x02, 0x03]);
+
+// Subscribe to notifications
+await characteristic.setNotifyValue(true);
+characteristic.onValueReceived.listen((value) {
+  // Handle new value
+});</code></pre>
+
+    <h1 id="bloc">4. Flutter BLoC Pattern</h1>
+    
+    <h2>What is BLoC?</h2>
+    <p><strong>BLoC</strong> = <strong>B</strong>usiness <strong>Lo</strong>gic <strong>C</strong>omponent</p>
+    <p>A design pattern that separates business logic from UI, making code testable, reusable, and maintainable.</p>
+
+    <h2>Core Concepts</h2>
+    
+    <h3>Events</h3>
+    <p>User actions or system events that trigger state changes:</p>
+    <pre><code>// User taps "Send Ping" button
+class SendPing extends PingEvent {
+  final String receiverId;
+  final String? hint;
+  const SendPing(this.receiverId, this.hint);
+}
+
+// System receives incoming ping
+class IncomingPingReceived extends PingEvent {
+  final Ping ping;
+  const IncomingPingReceived(this.ping);
+}</code></pre>
+
+    <h3>States</h3>
+    <p>Snapshots of application data at a point in time:</p>
+    <pre><code>// Initial state
+class PingInitial extends PingState {}
+
+// Sending ping - show loading
+class PingSending extends PingState {}
+
+// Ping sent successfully
+class PingSentSuccess extends PingState {}
+
+// Ping received - show dialog
+class PingReceived extends PingState {
+  final Ping ping;
+  const PingReceived(this.ping);
+}</code></pre>
+
+    <h3>BLoC Class</h3>
+    <p>Processes events and emits states:</p>
+    <pre><code>class PingBloc extends Bloc&lt;PingEvent, PingState&gt; {
+  PingBloc(this._transportService) : super(PingInitial()) {
+    on&lt;SendPing&gt;(_onSendPing);
+    on&lt;IncomingPingReceived&gt;(_onIncomingPingReceived);
+  }
+
+  Future&lt;void&gt; _onSendPing(SendPing event, Emitter&lt;PingState&gt; emit) async {
+    emit(PingSending());
+    
+    try {
+      await _transportService.sendPing(event.receiverId, event.hint);
+      emit(PingSentSuccess());
+    } catch (e) {
+      emit(PingSentFailure(e.toString()));
+    }
+  }
+}</code></pre>
+
+    <h2>BLoC Flow</h2>
+    <pre><code>User Action → Event → BLoC → State → UI Update
+
+Example:
+Tap Button → SendPing → PingBloc → PingSending → Show Loading
+                                  → PingSentSuccess → Hide Loading</code></pre>
+
+    <h1 id="hive">5. Data Persistence with Hive</h1>
+    
+    <h2>What is Hive?</h2>
+    <p>A lightweight, fast NoSQL database for Flutter:</p>
+    <ul>
+        <li>Pure Dart (no native dependencies)</li>
+        <li>Type-safe with code generation</li>
+        <li>Encrypted storage support</li>
+        <li>Fast read/write operations</li>
+    </ul>
+
+    <h2>Type Adapters</h2>
+    <p>Converts Dart objects to/from bytes for storage:</p>
+    <pre><code>@HiveType(typeId: 0)
+class UserProfile {
+  @HiveField(0)
+  final String name;
+  
+  @HiveField(1)
+  final String tagline;
+  
+  @HiveField(2)
+  final String avatarAsset;
+  
+  @HiveField(3)
+  final String hint;
+}</code></pre>
+
+    <h2>Code Generation</h2>
+    <pre><code>flutter pub run build_runner build</code></pre>
+    <p>This creates <code>profile_model.g.dart</code> with serialization code.</p>
+
+    <h2>Boxes (Collections)</h2>
+    <pre><code>// Initialize
+await Hive.initFlutter();
+Hive.registerAdapter(UserProfileAdapter());
+final box = await Hive.openBox&lt;UserProfile&gt;('profiles');
+
+// Write
+await box.put('myProfile', profile);
+
+// Read
+final profile = box.get('myProfile');
+
+// Delete
+await box.delete('myProfile');
+
+// Get all
+final allProfiles = box.values.toList();</code></pre>
+
+    <h1 id="gatt-vs-advertising">9. GATT vs Advertising</h1>
+    
+    <h2>Comparison Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Advertising</th>
+                <th>GATT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Data Size</strong></td>
+                <td>31 bytes max</td>
+                <td>Unlimited</td>
+            </tr>
+            <tr>
+                <td><strong>Direction</strong></td>
+                <td>One-way</td>
+                <td>Bidirectional</td>
+            </tr>
+            <tr>
+                <td><strong>Connection</strong></td>
+                <td>Not required</td>
+                <td>Required</td>
+            </tr>
+            <tr>
+                <td><strong>Speed</strong></td>
+                <td>Instant</td>
+                <td>1-3 seconds</td>
+            </tr>
+            <tr>
+                <td><strong>Power</strong></td>
+                <td>Very low</td>
+                <td>Moderate</td>
+            </tr>
+            <tr>
+                <td><strong>Reliability</strong></td>
+                <td>No confirmation</td>
+                <td>Confirmed delivery</td>
+            </tr>
+            <tr>
+                <td><strong>Use Case</strong></td>
+                <td>Discovery, presence</td>
+                <td>Messages, pings</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Whisp's Hybrid Approach</h2>
+    
+    <div class="success">
+        <h3>Best of Both Worlds</h3>
+        <ul>
+            <li><strong>Advertising</strong>: User profile broadcasting, device discovery, presence indication</li>
+            <li><strong>GATT</strong>: Ping delivery, ping acceptance, future chat messages</li>
+        </ul>
+    </div>
+
+    <h1 id="ping-flow">11. Complete Ping Flow Walkthrough</h1>
+    
+    <h2>Step-by-Step: Device A Pings Device B</h2>
+    
+    <h3>Step 1: User Taps Ping Button (Device A)</h3>
+    <p><strong>File:</strong> <code>discovery_screen.dart</code></p>
+    <pre><code>IconButton(
+  icon: Icon(Icons.notifications),
+  onPressed: () {
+    context.read&lt;PingBloc&gt;().add(
+      SendPing(user.userId, sessionBloc.state.profile.hint)
+    );
+  },
+)</code></pre>
+
+    <h3>Step 2: PingBloc Processes Event (Device A)</h3>
+    <p><strong>File:</strong> <code>ping_bloc.dart</code></p>
+    <pre><code>Future&lt;void&gt; _onSendPing(SendPing event, Emitter&lt;PingState&gt; emit) async {
+  emit(PingSending());
+  
+  try {
+    await _transportService.sendPing(event.receiverId, event.hint);
+    emit(PingSentSuccess());
+  } catch (e) {
+    emit(PingSentFailure(e.toString()));
+  }
+}</code></pre>
+
+    <h3>Step 3: BLE Service Sends via GATT (Device A)</h3>
+    <p><strong>File:</strong> <code>ble_service.dart</code></p>
+    <pre><code>// 1. Get stored device from discovery
+final device = _discoveredDevices[userId];
+
+// 2. Connect to device
+await device.connect(license: License.free);
+
+// 3. Discover services
+final services = await device.discoverServices();
+
+// 4. Find ping characteristic
+// ... (search for characteristic)
+
+// 5. Write ping data
+final payload = 'ping:$senderId:$hint';
+await pingChar.write(payload.codeUnits);
+
+// 6. Disconnect
+await device.disconnect();</code></pre>
+
+    <h3>Step 4: GATT Server Receives (Device B)</h3>
+    <p><strong>File:</strong> <code>GattServerManager.kt</code> (Android native)</p>
+    <pre><code>override fun onCharacteristicWriteRequest(..., value: ByteArray?) {
+  val pingData = String(value, Charsets.UTF_8)
+  val parts = pingData.split(":")
+  
+  val pingMap = mapOf(
+    "type" to parts[0],      // "ping"
+    "senderId" to parts[1],  // Device A's ID
+    "hint" to parts[2]       // Device A's hint
+  )
+  
+  eventSink?.success(pingMap)
+}</code></pre>
+
+    <h3>Step 5: Flutter Receives Ping (Device B)</h3>
+    <p><strong>File:</strong> <code>ble_transport_service.dart</code></p>
+    <pre><code>_bleService.pingReceived.listen((pingData) {
+  _pingController.add(
+    Ping(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      senderId: pingData['senderId'],
+      receiverId: _sessionService.userId,
+      timestamp: DateTime.now(),
+    ),
+  );
+});</code></pre>
+
+    <h3>Step 6: UI Shows Dialog (Device B)</h3>
+    <p><strong>File:</strong> <code>discovery_screen.dart</code></p>
+    <pre><code>BlocListener&lt;PingBloc, PingState&gt;(
+  listener: (context, state) {
+    if (state is PingReceived) {
+      showDialog(
+        context: context,
+        builder: (context) =&gt; AlertDialog(
+          title: Text('Incoming Ping!'),
+          content: Text('Hint: "${state.ping.hint}"'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                context.read&lt;PingBloc&gt;().add(AcceptPing(state.ping));
+                context.push('/chat/${state.ping.senderId}');
+              },
+              child: Text('Accept'),
+            ),
+          ],
+        ),
+      );
+    }
+  },
+)</code></pre>
+
+    <h1 id="current-status">12. Current Implementation Status</h1>
+    
+    <h2>✅ Completed Features</h2>
+    
+    <h3>Discovery Screen</h3>
+    <ul>
+        <li>BLE scanning for nearby users</li>
+        <li>Display name, tagline, hint, proximity</li>
+        <li>Pull-to-refresh functionality</li>
+        <li>Empty and error states</li>
+        <li>Deduplication logic</li>
+    </ul>
+
+    <h3>Profile Management</h3>
+    <ul>
+        <li>User profile with name, tagline, hint</li>
+        <li>BLE advertising with full profile</li>
+        <li>Public mode toggle</li>
+        <li>Hive persistence</li>
+    </ul>
+
+    <h3>Chat Integration</h3>
+    <ul>
+        <li>Chat storage with Hive</li>
+        <li>Message timestamps</li>
+        <li>Chat history loading</li>
+        <li>Improved empty states</li>
+    </ul>
+
+    <h3>BLE GATT Ping System</h3>
+    <ul>
+        <li>GATT service and characteristic UUIDs</li>
+        <li>GATT client for sending pings</li>
+        <li>GATT client for sending acceptances</li>
+        <li>Device mapping for connections</li>
+        <li>Ping acceptance flow</li>
+    </ul>
+
+    <h2>⏳ In Progress</h2>
+    
+    <h3>GATT Server</h3>
+    <ul>
+        <li>Platform channel setup</li>
+        <li>Android native implementation</li>
+        <li>iOS native implementation</li>
+        <li>Event streaming to Flutter</li>
+    </ul>
+
+    <h2>📋 Pending</h2>
+    <ul>
+        <li>Physical device testing</li>
+        <li>End-to-end chat functionality</li>
+        <li>Profile form validation</li>
+        <li>Avatar selection</li>
+        <li>Onboarding flow</li>
+        <li>UI/UX refinements</li>
+    </ul>
+
+    <h2>⚠️ Known Limitations</h2>
+    
+    <div class="warning">
+        <h3>GATT Server</h3>
+        <p><code>flutter_ble_peripheral</code> has limited GATT server support. Receiving pings requires platform-specific implementation using platform channels.</p>
+    </div>
+
+    <div class="warning">
+        <h3>Physical Device Testing</h3>
+        <p>BLE GATT functionality must be tested on real devices as emulators don't support BLE properly.</p>
+    </div>
+
+    <h1 id="next-steps">13. Next Steps</h1>
+    
+    <h2>Immediate (1-2 weeks)</h2>
+    <ol>
+        <li><strong>Implement GATT Server</strong>
+            <ul>
+                <li>Create Flutter platform channel wrapper</li>
+                <li>Add Android Kotlin implementation</li>
+                <li>Add iOS Swift implementation</li>
+                <li>Integrate with BleService</li>
+            </ul>
+        </li>
+        <li><strong>Physical Device Testing</strong>
+            <ul>
+                <li>Test on Android devices</li>
+                <li>Test on iOS devices</li>
+                <li>Verify ping delivery</li>
+                <li>Measure performance</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Short-term (2-4 weeks)</h2>
+    <ol>
+        <li><strong>Complete Chat Functionality</strong>
+            <ul>
+                <li>Test end-to-end messaging</li>
+                <li>Verify message persistence</li>
+                <li>Add delivery confirmations</li>
+            </ul>
+        </li>
+        <li><strong>Profile Enhancements</strong>
+            <ul>
+                <li>Add form validation</li>
+                <li>Implement avatar selection</li>
+                <li>Add save/cancel actions</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Medium-term (1-2 months)</h2>
+    <ol>
+        <li><strong>Onboarding Flow</strong></li>
+        <li><strong>UI/UX Polish</strong></li>
+        <li><strong>Performance Optimization</strong></li>
+        <li><strong>Battery Impact Testing</strong></li>
+    </ol>
+
+    <div class="highlight">
+        <h3>📚 Learning Resources</h3>
+        <p>For deeper understanding:</p>
+        <ul>
+            <li><strong>BLE</strong>: <a href="https://www.bluetooth.com/specifications/specs/core-specification/">Bluetooth Core Specification</a></li>
+            <li><strong>BLoC</strong>: <a href="https://bloclibrary.dev/">BLoC Library Documentation</a></li>
+            <li><strong>Hive</strong>: <a href="https://docs.hivedb.dev/">Hive Documentation</a></li>
+            <li><strong>Flutter</strong>: <a href="https://docs.flutter.dev/">Flutter Documentation</a></li>
+        </ul>
+    </div>
+
+    <div class="no-print" style="margin-top: 50px; padding: 20px; background: #f0f0f0; text-align: center;">
+        <p><strong>To save as PDF:</strong> Press Ctrl+P (or Cmd+P on Mac) and select "Save as PDF"</p>
+    </div>
+</body>
+</html>
