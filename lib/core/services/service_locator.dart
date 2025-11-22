@@ -6,7 +6,6 @@ import 'package:whisp/core/services/transport_service.dart';
 import 'package:whisp/core/services/nearby_transport_service.dart';
 import 'package:whisp/features/session/bloc/session_bloc.dart';
 import 'package:whisp/features/discovery/bloc/ping_bloc.dart';
-import 'package:whisp/features/messages/bloc/conversations_bloc.dart';
 
 final getIt = GetIt.instance;
 
@@ -31,10 +30,4 @@ void setupLocator() {
     () => SessionBloc(getIt<SessionService>()),
   );
   getIt.registerFactory<PingBloc>(() => PingBloc(getIt<TransportService>()));
-  getIt.registerFactory<ConversationsBloc>(
-    () => ConversationsBloc(
-      getIt<ChatStorageService>(),
-      getIt<ChatStorageService>(), // Using ChatStorage instead of MessageQueue
-    ),
-  );
 }
